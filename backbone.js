@@ -1030,7 +1030,7 @@
       }
       options.previousModels = this.models;
       this._reset();
-      models = this.add(models, _.extend({silent: true}, options));
+      models = this.add(models, _.extend({}, options, {silent: true}));
       if (!options.silent) this.trigger('reset', this, options);
       return models;
     },

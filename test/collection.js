@@ -892,6 +892,14 @@
     assert.equal(resetCount, 6);
   });
 
+  QUnit.test('reset with {silent: false} does not fire add or update events', function(assert) {
+    var collection = new Backbone.Collection([{id: 1}]);
+    var events = [];
+    collection.on('all', function(name) { events.push(name); });
+    collection.reset([{id: 2}], {silent: false});
+    assert.deepEqual(events, ['reset']);
+  });
+
   QUnit.test('reset with different values', function(assert) {
     var collection = new Backbone.Collection({id: 1});
     collection.reset({id: 1, a: 1});
